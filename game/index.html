@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunhaul Lagoon — a noon-market fishing game</title>
+<meta name="description" content="Fish five bright waters from a market pier: cast, hook, fight the tension, sell the day at the Sunhaul market. 39 species, five legends.">
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%;
+    background: #06283d;
+    display: flex; align-items: center; justify-content: center;
+    font-family: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+    overflow: hidden;
+  }
+  #wrap { position: relative; }
+  canvas {
+    display: block;
+    width: min(100vw, calc(100vh * 1.6));
+    height: auto;
+    aspect-ratio: 1280 / 800;
+    border-radius: 10px;
+    box-shadow: 0 18px 60px rgba(0, 0, 0, 0.55);
+    cursor: crosshair;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+</style>
+</head>
+<body>
+<div id="wrap">
+  <canvas id="game" width="1280" height="800" aria-label="Sunhaul Lagoon fishing game"></canvas>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
