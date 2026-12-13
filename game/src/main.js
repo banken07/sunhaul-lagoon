@@ -1,4 +1,4 @@
-// SUNHAUL LAGOON — boot, input wiring and the frame loop.
+// EMBERHAUL — boot, input wiring and the frame loop.
 
 import { Game, stageShot } from './game.js';
 import { draw, W, H } from './render.js';

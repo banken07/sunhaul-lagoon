@@ -1,7 +1,9 @@
-// SUNHAUL LAGOON — game state and rules.
-// Loop: aim → charge cast → wait for the bite → hook → tension fight →
-// market sale → shop / map / journal → day close. Five zones, 39 species,
-// five legends, daily contracts and market prices that move every morning.
+// EMBERHAUL — volcano-dusk fishing: game state and rules.
+// Loop: aim → charge cast → read the bite → perfect-hook window → tension
+// fight against a fish with a temperament (runner / jumper / diver) →
+// creel-log market sale → shop / map / journal → day close. Five hunting
+// grounds, 39 species, five legends, daily contracts, a daily market
+// demand species at double price, and prices that move every morning.
 
 import { ZONES, SPECIES, RARITY, BAITS, RODS, REELS, WEATHERS, CONTRACTS, FEATS } from './data.js';
 import { sfx, setMuted } from './audio.js';
@@ -34,6 +36,7 @@ export class Game {
     this.journal = {};
     this.feats = {};
     this.marketMult = 1;
+    this.demand = 'Blue Marlin';
     this.muted = false;
     this.overlay = null;
     this.shopSel = 0; this.mapSel = 0;
@@ -100,6 +103,7 @@ export class Game {
     this.minutes = DAY_START + 15;
     this.weather = WEATHERS[Math.floor(this.rng() * WEATHERS.length)];
     this.marketMult = 0.85 + this.rng() * 0.5;
+    this.demand = SPECIES[Math.floor(this.rng() * SPECIES.length)].name;
     this.resetDay();
     this.pickContract();
     this.phase = 'idle'; this.fish = null; this.overlay = null;
@@ -172,18 +176,23 @@ export class Game {
 
   hook() {
     if (this.phase !== 'bite') return;
+    const perfect = this.biteLeft > 0.62;
     const sp = this.rollSpecies(this.depthBonus || 0);
     const kg = this.rollKg(sp);
+    const temper = ['runner', 'jumper', 'diver'][
+      [...sp.name].reduce((a, ch) => a + ch.charCodeAt(0), 0) % 3];
     const power = 0.55 + sp.rarity * 0.34 + Math.min(1.6, Math.log10(kg + 1) * 1.1);
     this.fish = {
       sp, kg, power,
       dist: 16 + this.charge * 26 + Math.min(18, kg * 0.35),
-      stamina: 100,
+      stamina: perfect ? 76 : 100,
+      temper, perfect,
       size: Math.min(252, 88 + Math.log10(kg + 1) * 92 + sp.rarity * 11),
       x: this.aimX, y: 430, angle: -0.4, flip: -1,
       burst: 0, burstIn: 2.2 + this.rng() * 2.4,
       leapT: 0, leapIn: 0.7,
-      value: Math.max(1, Math.round(sp.price * Math.pow(kg, 0.78) * this.marketMult)),
+      value: Math.max(1, Math.round(sp.price * Math.pow(kg, 0.78) * this.marketMult
+        * (sp.name === this.demand ? 2 : 1) * (perfect ? 1.25 : 1))),
       newSpecies: !this.journal[sp.name],
     };
     this.phase = 'fight';
@@ -192,7 +201,8 @@ export class Game {
     this.slackTimer = 0;
     sfx.hook();
     sfx.splash(sp.rarity >= 3);
-    if (sp.rarity >= 3) this.say(`${RARITY[sp.rarity].name.toUpperCase()} — ${sp.name}!`, 2.4);
+    if (perfect) this.say('PERFECT HOOK! +25% value', 2.2);
+    else if (sp.rarity >= 3) this.say(`${RARITY[sp.rarity].name.toUpperCase()} — ${sp.name}!`, 2.4);
   }
 
   landFish() {
@@ -459,8 +469,8 @@ export class Game {
     // burst / run cycle, telegraphed by the splash and label
     F.burstIn -= dt;
     if (F.burstIn <= 0 && F.burst <= 0) {
-      F.burst = 1.05 + this.rng() * 0.7;
-      F.burstIn = 2.6 + this.rng() * 2.8;
+      F.burst = (1.05 + this.rng() * 0.7) * (F.temper === 'runner' ? 1.45 : 1);
+      F.burstIn = (2.6 + this.rng() * 2.8) * (F.temper === 'runner' ? 0.62 : 1);
       F.leapT = 0.0001;
       sfx.splash(F.sp.rarity >= 2);
     }
@@ -476,7 +486,7 @@ export class Game {
       if (this.tension > 84 && Math.random() < dt * 2.4) sfx.strain();
     } else {
       this.tension -= 24 * dt;
-      F.dist += (bursting ? 3.4 : 0.55) * F.power * tired * dt;
+      F.dist += (bursting ? 3.4 : 0.55) * F.power * tired * dt * (F.temper === 'diver' ? 1.5 : 1);
     }
     if (bursting && !this.reeling) F.dist += 1.6 * dt;
 
@@ -506,7 +516,7 @@ export class Game {
       angle = -0.85 + p * 1.55;
       if (p >= 1) {
         F.leapT = 0;
-        F.leapIn = 2.4 + this.rng() * 2.6;
+        F.leapIn = (2.4 + this.rng() * 2.6) * (F.temper === 'jumper' ? 0.45 : 1);
         sfx.splash(F.sp.rarity >= 2);
       }
     }
@@ -550,6 +560,8 @@ export function stageShot(G, n) {
     if (i % 5 !== 4) G.journal[sp.name] = { count: 1 + (i % 6), best: sp.kg[0] + (sp.kg[1] - sp.kg[0]) * 0.55 };
   });
   G.now = 12.4;
+  G.demand = 'Mahi Sunrunner';
+  G.minutes = 18 * 60 + 12;
 
   if (n === 1) {
     G.zone = 3;
@@ -559,19 +571,27 @@ export function stageShot(G, n) {
     const sp = byName('Blue Marlin');
     G.fish = {
       sp, kg: 86.4, power: 2.2, dist: 29, stamina: 57, size: 238,
-      x: 652, y: 336, angle: -0.52, flip: -1, burst: 0, value: 7603,
+      x: 652, y: 330, angle: -0.52, flip: -1, burst: 0, value: 7603, temper: 'jumper', perfect: true,
       newSpecies: false,
     };
   } else if (n === 2) {
+    G.zone = 4;
+    G.unlocked = [true, true, true, true, true];
+    G.phase = 'fight';
+    G.tension = 81;
+    G.reeling = false;
+    const sp = byName('Heart of the Cone');
+    G.fish = {
+      sp, kg: 214.8, power: 3.4, dist: 34, stamina: 41, size: 252,
+      x: 640, y: 330, angle: -0.58, flip: -1, burst: 0.8, value: 14210,
+      temper: 'runner', perfect: false, newSpecies: false,
+    };
+    G.contract = { text: 'Vent delicacy: 2 vent fish', zone: 4, need: 2, pay: 650, progress: 1, paid: false };
+  } else if (n === 4) {
     G.zone = 3;
     G.phase = 'idle';
     G.overlay = 'shop';
     G.shopSel = 8;
-    G.fish = null;
-  } else if (n === 3) {
-    G.zone = 1;
-    G.phase = 'idle';
-    G.overlay = 'journal';
     G.fish = null;
   } else {
     G.zone = 3;

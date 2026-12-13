@@ -1,4 +1,4 @@
-# Sunhaul Lagoon
+# Emberhaul — volcano-dusk fishing: tension fights, creel log, market shop, 39 species, five hunting grounds
 
 [![make.fun · best-fishing-game-20261213-1200](https://make.fun/badge/best-fishing-game-20261213-1200.svg)](https://make.fun/bounty/best-fishing-game-20261213-1200)
 [![rank](https://make.fun/badge/best-fishing-game-20261213-1200/banken07/sunhaul-lagoon/rank.svg)](https://make.fun/bounty/best-fishing-game-20261213-1200/leaderboard)
@@ -6,14 +6,15 @@
 
 Entry for [Make the best fishing game](https://make.fun/bounty/best-fishing-game-20261213-1200) on make.fun.
 
-A bright noon-market fishing game. You fish from the Sunhaul market pier
-under a smoking volcano — aim, charge the cast, watch the bobber, hook on
-the flash, then fight the fish on line tension: hold to reel, ease off when
-it runs, and never let the line sit in the red. Every catch sells at the
-market on the spot and lands in the day's catch log, so the frame always
-shows what the day was worth.
+A volcano-dusk fishing game. You fish from the Emberhaul market pier
+under a smoking cone at last light — aim, charge the cast, read the bite,
+hit the perfect-hook window, then fight the fish on line tension: hold to
+reel, ease off when it runs, and never let the line sit in the red. Every
+fish has a temperament (runner, jumper, diver); every catch sells at the
+market on the spot and lands in the day's creel log, so the frame always
+shows what the day was worth. A daily demand species pays double.
 
-- **5 waters** — Sunhaul Pier, Coral Shelf, Mangrove Channel, The Drop,
+- **5 waters** — Emberhaul Pier, Coral Shelf, Mangrove Channel, The Drop,
   Volcano Vent, each with its own seabed, species and legend
 - **39 species**, Common to Legendary, log-weighted sizes, parametric
   painted fish (bills, sails, whiskers, glow-lines and all)

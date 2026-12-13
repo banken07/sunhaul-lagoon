@@ -1,13 +1,13 @@
-// SUNHAUL LAGOON — data: zones, species, gear, baits, contracts, feats.
+// EMBERHAUL — data: zones, species, gear, baits, contracts, feats.
 // Everything the market, journal and fight systems read lives here so the
 // balance can be tuned in one place.
 
 export const ZONES = [
-  { id: 'pier',    name: 'Sunhaul Pier',    depth: '2–6 m',   unlock: 0,    water: ['#37c8d9', '#0e7fa8'], sky: '#bfeef7', note: 'Warm lagoon shallows off the market pier.' },
-  { id: 'coral',   name: 'Coral Shelf',     depth: '6–14 m',  unlock: 180,  water: ['#2fb9c9', '#0a6d96'], sky: '#b8ecf2', note: 'Reef ledges where the bright ones hunt.' },
-  { id: 'channel', name: 'Mangrove Channel',depth: '4–10 m',  unlock: 420,  water: ['#3bbfae', '#0d7a74'], sky: '#c4f0e2', note: 'Tidal cuts, roots, and ambush predators.' },
-  { id: 'drop',    name: 'The Drop',        depth: '30–80 m', unlock: 950,  water: ['#1d8fc4', '#063f74'], sky: '#a8dcf5', note: 'The shelf falls away. Big shadows rise.' },
-  { id: 'vent',    name: 'Volcano Vent',    depth: '50–120 m',unlock: 1900, water: ['#2a7fc9', '#082f63'], sky: '#f2d9b8', note: 'Warm upwellings under the smoking cone.' },
+  { id: 'pier',    name: 'Emberhaul Pier',    depth: '2–6 m',   unlock: 0,    water: ['#14607e', '#062a44'], sky: '#f7a56b', note: 'Warm lagoon shallows off the market pier.' },
+  { id: 'coral',   name: 'Coral Shelf',     depth: '6–14 m',  unlock: 180,  water: ['#116a7e', '#052a42'], sky: '#f29a6b', note: 'Reef ledges where the bright ones hunt.' },
+  { id: 'channel', name: 'Mangrove Channel',depth: '4–10 m',  unlock: 420,  water: ['#0f6a66', '#042e36'], sky: '#e88a6b', note: 'Tidal cuts, roots, and ambush predators.' },
+  { id: 'drop',    name: 'The Drop',        depth: '30–80 m', unlock: 950,  water: ['#0d4a7e', '#041f3d'], sky: '#f7a56b', note: 'The shelf falls away. Big shadows rise.' },
+  { id: 'vent',    name: 'Volcano Vent',    depth: '50–120 m',unlock: 1900, water: ['#123a6e', '#030f2c'], sky: '#ff9a5c', note: 'Warm upwellings under the smoking cone.' },
 ];
 
 // shape: body proportions for the parametric fish painter.
@@ -25,7 +25,7 @@ export const RARITY = [
 ];
 
 export const SPECIES = [
-  // --- Sunhaul Pier (lagoon shallows) ---
+  // --- Emberhaul Pier (lagoon shallows) ---
   S('Sunny Sprat',      0, 0, [0.1, 0.5],   6,  '#ffd94d', '#fff3c4', '#ff9d2e', { len: 0.7, hgt: 0.34, tail: 0.4, fin: 0.3, pattern: 'plain' }),
   S('Pier Perch',       0, 0, [0.3, 1.4],   9,  '#7fc46a', '#e8f5d8', '#3e7d3a', { len: 0.85, hgt: 0.46, tail: 0.45, fin: 0.5, pattern: 'bands' }),
   S('Glass Minnow',     0, 0, [0.05, 0.3],  8,  '#bfe8f2', '#ffffff', '#5ec8ff', { len: 0.65, hgt: 0.26, tail: 0.35, fin: 0.2, pattern: 'plain' }),
@@ -91,7 +91,7 @@ export const REELS = [
   { name: 'Brass Spinner',    cost: 120,  speed: 1.2,  drag: 1.15 },
   { name: 'Lagoon Winch',     cost: 420,  speed: 1.45, drag: 1.35 },
   { name: 'Marlin Brake',     cost: 1100, speed: 1.75, drag: 1.65 },
-  { name: 'Sunhaul Engine',   cost: 2600, speed: 2.15, drag: 2.05 },
+  { name: 'Emberhaul Engine',   cost: 2600, speed: 2.15, drag: 2.05 },
 ];
 
 export const WEATHERS = [

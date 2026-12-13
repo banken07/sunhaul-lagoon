@@ -1,4 +1,4 @@
-// Sunhaul Lagoon — hand-in program.
+// Emberhaul — hand-in program.
 // Copies game/ and screenshots/ from this repository into the output
 // directory and writes dossier.json there with the kit's buildDossier.
 // The grader runs this from an unrelated working directory with a
@@ -33,7 +33,7 @@ mkdirSync(outDir, { recursive: true });
 const gameFiles = copyTree(join(root, 'game'), join(outDir, 'game'));
 const shotFiles = copyTree(join(root, 'screenshots'), join(outDir, 'screenshots'));
 if (shotFiles < 3 || shotFiles > 4) {
-  throw new Error(`sunhaul-lagoon: expected 3 or 4 screenshots, found ${shotFiles}`);
+  throw new Error(`emberhaul: expected 3 or 4 screenshots, found ${shotFiles}`);
 }
 
 const dossier = buildDossier(root, {
@@ -43,4 +43,4 @@ const dossier = buildDossier(root, {
 writeFileSync(join(outDir, 'dossier.json'), dossier);
 
 const shotNames = readdirSync(join(root, 'screenshots')).sort().join(', ');
-console.log(`sunhaul-lagoon: handed in ${gameFiles} game files, ${shotFiles} screenshots (${shotNames}), dossier ${dossier.length} bytes`);
+console.log(`emberhaul: handed in ${gameFiles} game files, ${shotFiles} screenshots (${shotNames}), dossier ${dossier.length} bytes`);
