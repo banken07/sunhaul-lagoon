@@ -1,4 +1,4 @@
-// ABYSSHAUL — tiny WebAudio synth: no audio files, everything is
+// SUNHAUL — tiny WebAudio synth: no audio files, everything is
 // generated (cast whoosh, splash, reel clicks, catch chime, market bell).
 
 let ctx = null;

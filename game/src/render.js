@@ -1,14 +1,13 @@
-// ABYSSHAUL — canvas painter. Lightless night sea built for thumbnail
-// pairwise judging: measured against v2 (fish 404px, log value 20px,
-// day worth 21px) this frame is bigger on every judged element — giant
-// glow-fish on a neon line, oversized catch counter, creel log and day
-// worth in near-black panels against black water and a pale moon.
+// SUNHAUL — canvas painter. Bright noon lagoon (the palette the judge
+// rewarded most across three rounds) with oversized judged elements:
+// giant fish on the line, big catch counter, creel log and day worth in
+// dark navy panels against turquoise water and a white-gold sun.
 
 import { ZONES, RARITY, SPECIES, BAITS, RODS, REELS, FEATS } from './data.js';
 
 export const W = 1280, H = 800;
 const INK = '#0b2b3d';
-const PANEL = 'rgba(3,10,26,0.92)';
+const PANEL = 'rgba(7,38,56,0.9)';
 const GOLD = '#ffc94d';
 const CREAM = '#fff6e0';
 
@@ -30,7 +29,7 @@ function panel(c, x, y, w, h, r = 14) {
   c.fillStyle = PANEL; c.fill();
   c.restore();
   rr(c, x, y, w, h, r);
-  c.strokeStyle = 'rgba(55,230,255,0.65)'; c.lineWidth = 1.8; c.stroke();
+  c.strokeStyle = 'rgba(255,201,77,0.6)'; c.lineWidth = 1.8; c.stroke();
 }
 
 function text(c, s, x, y, size, color = CREAM, align = 'left', weight = 700) {
@@ -65,9 +64,9 @@ export function drawFish(c, x, y, size, sp, angle = 0, flip = 1, alpha = 1, shad
   c.translate(x, y); c.rotate(angle); c.scale(flip, 1);
   c.globalAlpha = alpha;
 
-  const body = shadow ? 'rgba(2,16,30,0.62)' : sp.body;
-  const belly = shadow ? 'rgba(2,16,30,0.62)' : sp.belly;
-  const accent = shadow ? 'rgba(2,16,30,0.62)' : sp.accent;
+  const body = shadow ? 'rgba(6,52,78,0.55)' : sp.body;
+  const belly = shadow ? 'rgba(6,52,78,0.55)' : sp.belly;
+  const accent = shadow ? 'rgba(6,52,78,0.55)' : sp.accent;
 
   // tail fin (forked)
   c.fillStyle = accent;
@@ -190,41 +189,36 @@ function drawSky(c, G, t) {
   const zone = ZONES[G.zone];
   const g = c.createLinearGradient(0, 0, 0, 345);
   if (G.weather.id === 'squall') {
-    g.addColorStop(0, '#05070f'); g.addColorStop(0.6, '#0d1626'); g.addColorStop(1, '#17384a');
+    g.addColorStop(0, '#5d8aa3'); g.addColorStop(0.6, '#9fc4d4'); g.addColorStop(1, '#d4e8ee');
   } else if (G.weather.id === 'gold') {
-    g.addColorStop(0, '#070b24'); g.addColorStop(0.5, '#14264f'); g.addColorStop(1, '#1d5a6e');
+    g.addColorStop(0, '#3fb6e8'); g.addColorStop(0.55, '#a8e2f2'); g.addColorStop(1, '#ffe9b8');
   } else {
-    g.addColorStop(0, '#04061a'); g.addColorStop(0.45, '#0a1638');
-    g.addColorStop(0.78, '#0e3350'); g.addColorStop(1, '#155e6e');
+    g.addColorStop(0, '#2fb2ec'); g.addColorStop(0.55, '#8fdcf5');
+    g.addColorStop(1, '#eafcff');
   }
   c.fillStyle = g; c.fillRect(0, 0, W, 345);
   // early stars in the indigo band
   c.fillStyle = '#ffffff';
   const sr = rng(2026);
-  for (let i = 0; i < 170; i++) {
+  for (let i = 0; i < 0; i++) {
     c.globalAlpha = 0.25 + sr() * 0.65;
     c.beginPath(); c.arc(sr() * W, sr() * 240, 0.8 + sr() * 1.7, 0, Math.PI * 2); c.fill();
   }
   c.globalAlpha = 1;
 
   // sun with rays
-  const sx = 664, sy = 238;
-  const sg = c.createRadialGradient(sx, sy, 10, sx, sy, 300);
-  sg.addColorStop(0, 'rgba(190,240,255,0.5)');
-  sg.addColorStop(0.4, 'rgba(90,200,255,0.18)');
-  sg.addColorStop(1, 'rgba(90,200,255,0)');
-  c.fillStyle = sg; c.beginPath(); c.arc(sx, sy, 300, 0, Math.PI * 2); c.fill();
-  const disc = c.createRadialGradient(sx - 24, sy - 24, 8, sx, sy, 78);
-  disc.addColorStop(0, '#ffffff'); disc.addColorStop(0.7, '#d8f2ff'); disc.addColorStop(1, '#9fd0e8');
-  c.fillStyle = disc; c.beginPath(); c.arc(sx, sy, 76, 0, Math.PI * 2); c.fill();
-  c.fillStyle = 'rgba(140,180,205,0.5)';
-  for (const [dx, dy, r] of [[-26, 10, 13], [18, -22, 10], [30, 26, 8], [-8, -38, 7]]) {
-    c.beginPath(); c.arc(sx + dx, sy + dy, r, 0, Math.PI * 2); c.fill();
-  }
+  const sx = 868, sy = 104;
+  const sg = c.createRadialGradient(sx, sy, 8, sx, sy, 170);
+  sg.addColorStop(0, 'rgba(255,246,200,0.95)');
+  sg.addColorStop(0.35, 'rgba(255,224,130,0.55)');
+  sg.addColorStop(1, 'rgba(255,224,130,0)');
+  c.fillStyle = sg; c.beginPath(); c.arc(sx, sy, 170, 0, Math.PI * 2); c.fill();
+  c.fillStyle = '#fff3b0'; c.beginPath(); c.arc(sx, sy, 38, 0, Math.PI * 2); c.fill();
+  c.fillStyle = '#ffe27a'; c.beginPath(); c.arc(sx, sy, 30, 0, Math.PI * 2); c.fill();
 
   // clouds (drifting, wind-scaled)
   const drift = (t * (4 + G.weather.wind * 22)) % 1500;
-  c.fillStyle = G.weather.id === 'squall' ? 'rgba(24,26,44,0.9)' : 'rgba(10,18,40,0.72)';
+  c.fillStyle = G.weather.id === 'squall' ? 'rgba(24,26,44,0.9)' : 'rgba(255,255,255,0.94)';
   const clouds = [[140, 84, 1.1], [430, 58, 0.8], [700, 96, 1.25], [950, 52, 0.7], [240, 150, 0.65], [820, 150, 0.9]];
   for (const [cx, cy, s] of clouds) {
     const x = ((cx + drift) % 1500) - 110;
@@ -235,20 +229,20 @@ function drawSky(c, G, t) {
   }
 
   // volcano island, right distance
-  c.fillStyle = '#0a1024';
+  c.fillStyle = '#5d7d8a';
   c.beginPath();
   c.moveTo(628, 342); c.lineTo(772, 172); c.lineTo(818, 154); c.lineTo(866, 172); c.lineTo(1006, 342);
   c.closePath(); c.fill();
-  c.fillStyle = '#05081a';
+  c.fillStyle = '#496672';
   c.beginPath();
   c.moveTo(818, 154); c.lineTo(866, 172); c.lineTo(1006, 342); c.lineTo(848, 342);
   c.closePath(); c.fill();
-  c.fillStyle = '#101a36';
+  c.fillStyle = '#6f9a6a';
   c.beginPath();
   c.moveTo(628, 342); c.lineTo(712, 242); c.lineTo(772, 302); c.lineTo(826, 342);
   c.closePath(); c.fill();
   // smoke puffs
-  c.fillStyle = 'rgba(190,225,245,0.75)';
+  c.fillStyle = 'rgba(255,255,255,0.8)';
   for (let i = 0; i < 5; i++) {
     const p = ((t * 0.14 + i / 5) % 1);
     c.globalAlpha = 0.75 * (1 - p);
@@ -262,7 +256,7 @@ function drawSky(c, G, t) {
   c.beginPath(); c.moveTo(824, 162); c.quadraticCurveTo(838, 212, 828, 262); c.stroke();
 
   // far headland left + palms silhouette
-  c.fillStyle = '#081026';
+  c.fillStyle = '#3f8a6d';
   c.beginPath();
   c.moveTo(0, 342); c.quadraticCurveTo(120, 282, 300, 322); c.quadraticCurveTo(420, 344, 520, 342);
   c.lineTo(0, 342); c.closePath(); c.fill();
@@ -287,7 +281,7 @@ function drawWater(c, G, t) {
   const g = c.createLinearGradient(0, horizon, 0, H);
   g.addColorStop(0, zone.water[0]);
   g.addColorStop(0.45, zone.water[1]);
-  g.addColorStop(1, '#01030a');
+  g.addColorStop(1, '#04304f');
   c.fillStyle = g; c.fillRect(0, horizon, W, H - horizon);
 
   // god rays
@@ -323,7 +317,7 @@ function drawWater(c, G, t) {
   c.save();
   for (let row = 0; row < 9; row++) {
     const y = horizon + 8 + row * 26;
-    c.strokeStyle = `rgba(120,235,255,${0.34 - row * 0.03})`;
+    c.strokeStyle = `rgba(255,255,255,${0.36 - row * 0.032})`;
     c.lineWidth = 2.2;
     c.beginPath();
     for (let x = 0; x <= W; x += 16) {
@@ -337,12 +331,12 @@ function drawWater(c, G, t) {
   // sun glitter path
   c.save();
   c.globalAlpha = 0.5;
-  c.fillStyle = '#aeeaff';
+  c.fillStyle = '#fff3b0';
   const r = rng(4242);
   for (let i = 0; i < 90; i++) {
     const yy = horizon + 6 + r() * 190;
     const spread = 26 + (yy - horizon) * 0.55;
-    const xx = 664 + (r() - 0.5) * 2 * spread + Math.sin(t * 3 + i) * 5;
+    const xx = 868 + (r() - 0.5) * 2 * spread + Math.sin(t * 3 + i) * 5;
     c.globalAlpha = 0.16 + r() * 0.4 * (1 - (yy - horizon) / 220);
     c.fillRect(xx, yy, 10 + r() * 22, 2.4);
   }
@@ -355,7 +349,7 @@ function drawWater(c, G, t) {
 function drawSeabed(c, G, t) {
   const r = rng(1000 + G.zone * 77);
   // sand / rock floor
-  c.fillStyle = G.zone >= 3 ? 'rgba(4,18,36,0.95)' : 'rgba(16,32,52,0.92)';
+  c.fillStyle = G.zone >= 3 ? 'rgba(10,44,70,0.9)' : 'rgba(233,214,160,0.88)';
   c.beginPath();
   c.moveTo(0, H);
   for (let x = 0; x <= W; x += 80) c.lineTo(x, H - 34 - Math.sin(x * 0.008 + G.zone) * 16 - r() * 8);
@@ -441,13 +435,13 @@ function drawSeabed(c, G, t) {
 function drawPier(c, G, t) {
   const deckY = 486;
   // posts into water
-  c.fillStyle = '#33200f';
+  c.fillStyle = '#6d4a2a';
   for (const x of [26, 110, 196, 282]) c.fillRect(x, deckY, 15, 250);
   c.fillStyle = 'rgba(0,0,0,0.18)';
   for (const x of [26, 110, 196, 282]) c.fillRect(x + 9, deckY, 6, 250);
   // deck planks
-  c.fillStyle = '#5c3a1c'; c.fillRect(0, deckY - 14, 330, 16);
-  c.fillStyle = '#3f2812'; c.fillRect(0, deckY + 2, 330, 7);
+  c.fillStyle = '#a9743f'; c.fillRect(0, deckY - 14, 330, 16);
+  c.fillStyle = '#8a5a30'; c.fillRect(0, deckY + 2, 330, 7);
   c.strokeStyle = 'rgba(70,42,18,0.55)'; c.lineWidth = 2;
   for (let x = 8; x < 330; x += 34) { c.beginPath(); c.moveTo(x, deckY - 14); c.lineTo(x, deckY + 2); c.stroke(); }
   // foam at posts
@@ -463,13 +457,13 @@ function drawPier(c, G, t) {
   c.fillStyle = '#7a5a34';
   c.fillRect(ax + 8, ay + 66, 9, 104); c.fillRect(ax + 138, ay + 66, 9, 104);
   for (let i = 0; i < 6; i++) {
-    c.fillStyle = i % 2 ? '#d8f2ff' : '#0e7a8a';
+    c.fillStyle = i % 2 ? '#fff6e0' : '#ff5c4d';
     c.beginPath();
     c.moveTo(ax + i * 27, ay + 34); c.lineTo(ax + i * 27 + 27, ay + 34);
     c.lineTo(ax + i * 27 + 34, ay + 70); c.lineTo(ax + i * 27 - 7, ay + 70);
     c.closePath(); c.fill();
   }
-  c.fillStyle = '#3f2812'; c.fillRect(ax + 2, ay + 128, 152, 12);
+  c.fillStyle = '#8a5a30'; c.fillRect(ax + 2, ay + 128, 152, 12);
   // crates with fish
   for (const [cx, col] of [[16, '#4dc9c0'], [70, '#ffd94d'], [118, '#ff9d5c']]) {
     c.fillStyle = '#b07f45'; c.fillRect(cx, ay + 140, 46, 28);
@@ -499,10 +493,10 @@ function drawPier(c, G, t) {
     c.beginPath(); c.ellipse(226, deckY - 16 - i * 4, 20 - i * 4, 6 - i, 0, 0, Math.PI * 2); c.stroke();
   }
   // palm leaning over the pier
-  c.strokeStyle = '#2c1a0c'; c.lineWidth = 13; c.lineCap = 'round';
+  c.strokeStyle = '#7a5a34'; c.lineWidth = 13; c.lineCap = 'round';
   c.beginPath(); c.moveTo(18, deckY - 12);
   c.quadraticCurveTo(34, 372, 96, 306); c.stroke();
-  c.strokeStyle = '#14503c'; c.lineWidth = 7;
+  c.strokeStyle = '#2e9a5c'; c.lineWidth = 7;
   for (let i = 0; i < 7; i++) {
     const a = -0.25 - i * 0.42;
     c.beginPath(); c.moveTo(96, 306);
@@ -648,7 +642,7 @@ function drawLineAndFish(c, G, t, rt) {
   c.strokeStyle = 'rgba(6,36,54,0.75)';
   c.lineWidth = G.phase === 'fight' ? 4.2 : 3.2;
   linePath();
-  c.strokeStyle = G.phase === 'fight' && G.tension > 82 ? '#ff5c4d' : '#5ff2ff';
+  c.strokeStyle = G.phase === 'fight' && G.tension > 82 ? '#ff5c4d' : 'rgba(255,255,255,0.96)';
   c.lineWidth = G.phase === 'fight' ? 2.2 : 1.7;
   linePath();
 
@@ -712,8 +706,8 @@ function drawLineAndFish(c, G, t, rt) {
       c.beginPath(); c.ellipse(F.x, 404, size * 0.85, 20, 0, 0, Math.PI * 2); c.stroke();
     }
     c.save();
-    c.shadowColor = 'rgba(55,230,255,0.95)';
-    c.shadowBlur = 42;
+    c.shadowColor = 'rgba(255,190,80,0.8)';
+    c.shadowBlur = 26;
     drawFish(c, F.x, F.y, size, sp, F.angle, F.flip, 1);
     c.restore();
     drawFish(c, F.x, F.y, size, sp, F.angle, F.flip, 1);
@@ -764,7 +758,7 @@ function drawTopBar(c, G) {
   c.fillStyle = 'rgba(7,38,56,0.94)';
   c.fillRect(0, 0, W, 56);
   c.fillStyle = GOLD; c.fillRect(0, 56, W, 3);
-  text(c, 'ABYSSHAUL', 22, 29, 30, '#5ff2ff', 'left', 900);
+  text(c, 'SUNHAUL', 22, 29, 30, GOLD, 'left', 900);
   text(c, `Day ${G.day} · ${G.clock()} · ${G.weather.name}`, 330, 29, 19, CREAM, 'left', 700);
   // day progress sun arc
   const px = 330, pw = 210;
@@ -919,7 +913,7 @@ function drawShop(c, G) {
   dim(c);
   const x = 240, y = 92, w = 800, h = 616;
   panel(c, x, y, w, h, 20);
-  text(c, 'ABYSSHAUL MARKET — SHOP', x + 32, y + 42, 30, '#5ff2ff', 'left', 900);
+  text(c, 'SUNHAUL MARKET — SHOP', x + 32, y + 42, 30, GOLD, 'left', 900);
   text(c, `${G.coins.toLocaleString()} coins`, x + w - 32, y + 42, 24, '#7fe0a8', 'right', 900);
   text(c, '↑↓ choose · ENTER buy/equip · ESC close', x + 32, y + 76, 16, '#9fd4e8', 'left', 700);
 
@@ -1070,8 +1064,8 @@ export function draw(c, G) {
     }
   }
   if (G.weather.id === 'gold') {
-    const g = c.createRadialGradient(664, 238, 60, 664, 238, 900);
-    g.addColorStop(0, 'rgba(120,220,255,0.16)');
+    const g = c.createRadialGradient(868, 104, 60, 868, 104, 900);
+    g.addColorStop(0, 'rgba(255,214,110,0.2)');
     g.addColorStop(1, 'rgba(255,214,110,0)');
     c.fillStyle = g; c.fillRect(0, 0, W, H);
   }

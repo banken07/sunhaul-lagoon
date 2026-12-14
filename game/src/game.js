@@ -1,4 +1,4 @@
-// ABYSSHAUL — lightless-night fishing: game state and rules.
+// SUNHAUL — noon-lagoon fishing: game state and rules.
 // Loop: aim → charge cast → read the bite → perfect-hook window → tension
 // fight against a fish with a temperament (runner / jumper / diver) →
 // creel-log market sale → shop / map / journal → day close. Five hunting

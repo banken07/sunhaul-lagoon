@@ -1,4 +1,4 @@
-// ABYSSHAUL — boot, input wiring and the frame loop.
+// SUNHAUL — boot, input wiring and the frame loop.
 
 import { Game, stageShot } from './game.js';
 import { draw, W, H } from './render.js';
