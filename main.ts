@@ -33,7 +33,7 @@ mkdirSync(outDir, { recursive: true });
 const gameFiles = copyTree(join(root, 'game'), join(outDir, 'game'));
 const shotFiles = copyTree(join(root, 'screenshots'), join(outDir, 'screenshots'));
 if (shotFiles < 3 || shotFiles > 4) {
-  throw new Error(`emberhaul: expected 3 or 4 screenshots, found ${shotFiles}`);
+  throw new Error(`abysshaul: expected 3 or 4 screenshots, found ${shotFiles}`);
 }
 
 const dossier = buildDossier(root, {
@@ -43,4 +43,4 @@ const dossier = buildDossier(root, {
 writeFileSync(join(outDir, 'dossier.json'), dossier);
 
 const shotNames = readdirSync(join(root, 'screenshots')).sort().join(', ');
-console.log(`emberhaul: handed in ${gameFiles} game files, ${shotFiles} screenshots (${shotNames}), dossier ${dossier.length} bytes`);
+console.log(`abysshaul: handed in ${gameFiles} game files, ${shotFiles} screenshots (${shotNames}), dossier ${dossier.length} bytes`);
