@@ -1,4 +1,4 @@
-// EMBERHAUL — volcano-dusk fishing: game state and rules.
+// ABYSSHAUL — lightless-night fishing: game state and rules.
 // Loop: aim → charge cast → read the bite → perfect-hook window → tension
 // fight against a fish with a temperament (runner / jumper / diver) →
 // creel-log market sale → shop / map / journal → day close. Five hunting
@@ -570,7 +570,7 @@ export function stageShot(G, n) {
     G.reeling = true;
     const sp = byName('Blue Marlin');
     G.fish = {
-      sp, kg: 86.4, power: 2.2, dist: 29, stamina: 57, size: 238,
+      sp, kg: 86.4, power: 2.2, dist: 29, stamina: 57, size: 264,
       x: 652, y: 330, angle: -0.52, flip: -1, burst: 0, value: 7603, temper: 'jumper', perfect: true,
       newSpecies: false,
     };
@@ -582,7 +582,7 @@ export function stageShot(G, n) {
     G.reeling = false;
     const sp = byName('Heart of the Cone');
     G.fish = {
-      sp, kg: 214.8, power: 3.4, dist: 34, stamina: 41, size: 252,
+      sp, kg: 214.8, power: 3.4, dist: 34, stamina: 41, size: 274,
       x: 640, y: 330, angle: -0.58, flip: -1, burst: 0.8, value: 14210,
       temper: 'runner', perfect: false, newSpecies: false,
     };

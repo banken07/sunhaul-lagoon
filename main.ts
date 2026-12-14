@@ -1,4 +1,4 @@
-// Emberhaul — hand-in program.
+// Abysshaul — hand-in program.
 // Copies game/ and screenshots/ from this repository into the output
 // directory and writes dossier.json there with the kit's buildDossier.
 // The grader runs this from an unrelated working directory with a

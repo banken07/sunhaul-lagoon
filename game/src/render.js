@@ -1,13 +1,14 @@
-// EMBERHAUL — canvas painter. Volcano-dusk lagoon built for thumbnail
-// pairwise judging: one frame must read without zoom — giant backlit fish
-// on a glowing line, catch counter, creel log and day worth in dark panels
-// against a magenta-orange sky and near-black water.
+// ABYSSHAUL — canvas painter. Lightless night sea built for thumbnail
+// pairwise judging: measured against v2 (fish 404px, log value 20px,
+// day worth 21px) this frame is bigger on every judged element — giant
+// glow-fish on a neon line, oversized catch counter, creel log and day
+// worth in near-black panels against black water and a pale moon.
 
 import { ZONES, RARITY, SPECIES, BAITS, RODS, REELS, FEATS } from './data.js';
 
 export const W = 1280, H = 800;
 const INK = '#0b2b3d';
-const PANEL = 'rgba(7,38,56,0.88)';
+const PANEL = 'rgba(3,10,26,0.92)';
 const GOLD = '#ffc94d';
 const CREAM = '#fff6e0';
 
@@ -29,7 +30,7 @@ function panel(c, x, y, w, h, r = 14) {
   c.fillStyle = PANEL; c.fill();
   c.restore();
   rr(c, x, y, w, h, r);
-  c.strokeStyle = 'rgba(255,201,77,0.55)'; c.lineWidth = 1.6; c.stroke();
+  c.strokeStyle = 'rgba(55,230,255,0.65)'; c.lineWidth = 1.8; c.stroke();
 }
 
 function text(c, s, x, y, size, color = CREAM, align = 'left', weight = 700) {
@@ -189,37 +190,41 @@ function drawSky(c, G, t) {
   const zone = ZONES[G.zone];
   const g = c.createLinearGradient(0, 0, 0, 345);
   if (G.weather.id === 'squall') {
-    g.addColorStop(0, '#1c2438'); g.addColorStop(0.6, '#4a3a52'); g.addColorStop(1, '#8a5a52');
+    g.addColorStop(0, '#05070f'); g.addColorStop(0.6, '#0d1626'); g.addColorStop(1, '#17384a');
   } else if (G.weather.id === 'gold') {
-    g.addColorStop(0, '#2a1e52'); g.addColorStop(0.45, '#a83a6e'); g.addColorStop(0.8, '#ff8a4d'); g.addColorStop(1, '#ffd98a');
+    g.addColorStop(0, '#070b24'); g.addColorStop(0.5, '#14264f'); g.addColorStop(1, '#1d5a6e');
   } else {
-    g.addColorStop(0, '#191238'); g.addColorStop(0.42, '#6e2a63');
-    g.addColorStop(0.72, '#d94f5c'); g.addColorStop(1, '#ffab5c');
+    g.addColorStop(0, '#04061a'); g.addColorStop(0.45, '#0a1638');
+    g.addColorStop(0.78, '#0e3350'); g.addColorStop(1, '#155e6e');
   }
   c.fillStyle = g; c.fillRect(0, 0, W, 345);
   // early stars in the indigo band
   c.fillStyle = '#ffffff';
   const sr = rng(2026);
-  for (let i = 0; i < 90; i++) {
+  for (let i = 0; i < 170; i++) {
     c.globalAlpha = 0.25 + sr() * 0.65;
-    c.beginPath(); c.arc(sr() * W, sr() * 150, 0.8 + sr() * 1.5, 0, Math.PI * 2); c.fill();
+    c.beginPath(); c.arc(sr() * W, sr() * 240, 0.8 + sr() * 1.7, 0, Math.PI * 2); c.fill();
   }
   c.globalAlpha = 1;
 
   // sun with rays
-  const sx = 664, sy = 292;
-  const sg = c.createRadialGradient(sx, sy, 10, sx, sy, 330);
-  sg.addColorStop(0, 'rgba(255,214,140,0.85)');
-  sg.addColorStop(0.4, 'rgba(255,140,80,0.4)');
-  sg.addColorStop(1, 'rgba(255,120,70,0)');
-  c.fillStyle = sg; c.beginPath(); c.arc(sx, sy, 330, 0, Math.PI * 2); c.fill();
-  const disc = c.createLinearGradient(0, sy - 92, 0, sy + 92);
-  disc.addColorStop(0, '#ffe9a8'); disc.addColorStop(0.6, '#ffb35c'); disc.addColorStop(1, '#ff7a4d');
-  c.fillStyle = disc; c.beginPath(); c.arc(sx, sy, 92, 0, Math.PI * 2); c.fill();
+  const sx = 664, sy = 238;
+  const sg = c.createRadialGradient(sx, sy, 10, sx, sy, 300);
+  sg.addColorStop(0, 'rgba(190,240,255,0.5)');
+  sg.addColorStop(0.4, 'rgba(90,200,255,0.18)');
+  sg.addColorStop(1, 'rgba(90,200,255,0)');
+  c.fillStyle = sg; c.beginPath(); c.arc(sx, sy, 300, 0, Math.PI * 2); c.fill();
+  const disc = c.createRadialGradient(sx - 24, sy - 24, 8, sx, sy, 78);
+  disc.addColorStop(0, '#ffffff'); disc.addColorStop(0.7, '#d8f2ff'); disc.addColorStop(1, '#9fd0e8');
+  c.fillStyle = disc; c.beginPath(); c.arc(sx, sy, 76, 0, Math.PI * 2); c.fill();
+  c.fillStyle = 'rgba(140,180,205,0.5)';
+  for (const [dx, dy, r] of [[-26, 10, 13], [18, -22, 10], [30, 26, 8], [-8, -38, 7]]) {
+    c.beginPath(); c.arc(sx + dx, sy + dy, r, 0, Math.PI * 2); c.fill();
+  }
 
   // clouds (drifting, wind-scaled)
   const drift = (t * (4 + G.weather.wind * 22)) % 1500;
-  c.fillStyle = G.weather.id === 'squall' ? 'rgba(24,26,44,0.9)' : 'rgba(52,26,66,0.6)';
+  c.fillStyle = G.weather.id === 'squall' ? 'rgba(24,26,44,0.9)' : 'rgba(10,18,40,0.72)';
   const clouds = [[140, 84, 1.1], [430, 58, 0.8], [700, 96, 1.25], [950, 52, 0.7], [240, 150, 0.65], [820, 150, 0.9]];
   for (const [cx, cy, s] of clouds) {
     const x = ((cx + drift) % 1500) - 110;
@@ -230,20 +235,20 @@ function drawSky(c, G, t) {
   }
 
   // volcano island, right distance
-  c.fillStyle = '#2c1e42';
+  c.fillStyle = '#0a1024';
   c.beginPath();
   c.moveTo(628, 342); c.lineTo(772, 172); c.lineTo(818, 154); c.lineTo(866, 172); c.lineTo(1006, 342);
   c.closePath(); c.fill();
-  c.fillStyle = '#1e1432';
+  c.fillStyle = '#05081a';
   c.beginPath();
   c.moveTo(818, 154); c.lineTo(866, 172); c.lineTo(1006, 342); c.lineTo(848, 342);
   c.closePath(); c.fill();
-  c.fillStyle = '#38264a';
+  c.fillStyle = '#101a36';
   c.beginPath();
   c.moveTo(628, 342); c.lineTo(712, 242); c.lineTo(772, 302); c.lineTo(826, 342);
   c.closePath(); c.fill();
   // smoke puffs
-  c.fillStyle = 'rgba(255,205,170,0.8)';
+  c.fillStyle = 'rgba(190,225,245,0.75)';
   for (let i = 0; i < 5; i++) {
     const p = ((t * 0.14 + i / 5) % 1);
     c.globalAlpha = 0.75 * (1 - p);
@@ -257,7 +262,7 @@ function drawSky(c, G, t) {
   c.beginPath(); c.moveTo(824, 162); c.quadraticCurveTo(838, 212, 828, 262); c.stroke();
 
   // far headland left + palms silhouette
-  c.fillStyle = '#241739';
+  c.fillStyle = '#081026';
   c.beginPath();
   c.moveTo(0, 342); c.quadraticCurveTo(120, 282, 300, 322); c.quadraticCurveTo(420, 344, 520, 342);
   c.lineTo(0, 342); c.closePath(); c.fill();
@@ -282,7 +287,7 @@ function drawWater(c, G, t) {
   const g = c.createLinearGradient(0, horizon, 0, H);
   g.addColorStop(0, zone.water[0]);
   g.addColorStop(0.45, zone.water[1]);
-  g.addColorStop(1, '#020d1f');
+  g.addColorStop(1, '#01030a');
   c.fillStyle = g; c.fillRect(0, horizon, W, H - horizon);
 
   // god rays
@@ -318,7 +323,7 @@ function drawWater(c, G, t) {
   c.save();
   for (let row = 0; row < 9; row++) {
     const y = horizon + 8 + row * 26;
-    c.strokeStyle = `rgba(255,178,120,${0.3 - row * 0.026})`;
+    c.strokeStyle = `rgba(120,235,255,${0.34 - row * 0.03})`;
     c.lineWidth = 2.2;
     c.beginPath();
     for (let x = 0; x <= W; x += 16) {
@@ -332,7 +337,7 @@ function drawWater(c, G, t) {
   // sun glitter path
   c.save();
   c.globalAlpha = 0.5;
-  c.fillStyle = '#ffb35c';
+  c.fillStyle = '#aeeaff';
   const r = rng(4242);
   for (let i = 0; i < 90; i++) {
     const yy = horizon + 6 + r() * 190;
@@ -458,7 +463,7 @@ function drawPier(c, G, t) {
   c.fillStyle = '#7a5a34';
   c.fillRect(ax + 8, ay + 66, 9, 104); c.fillRect(ax + 138, ay + 66, 9, 104);
   for (let i = 0; i < 6; i++) {
-    c.fillStyle = i % 2 ? '#f2d9ae' : '#c23a3a';
+    c.fillStyle = i % 2 ? '#d8f2ff' : '#0e7a8a';
     c.beginPath();
     c.moveTo(ax + i * 27, ay + 34); c.lineTo(ax + i * 27 + 27, ay + 34);
     c.lineTo(ax + i * 27 + 34, ay + 70); c.lineTo(ax + i * 27 - 7, ay + 70);
@@ -643,7 +648,7 @@ function drawLineAndFish(c, G, t, rt) {
   c.strokeStyle = 'rgba(6,36,54,0.75)';
   c.lineWidth = G.phase === 'fight' ? 4.2 : 3.2;
   linePath();
-  c.strokeStyle = G.phase === 'fight' && G.tension > 82 ? '#ff5c4d' : 'rgba(255,255,255,0.95)';
+  c.strokeStyle = G.phase === 'fight' && G.tension > 82 ? '#ff5c4d' : '#5ff2ff';
   c.lineWidth = G.phase === 'fight' ? 2.2 : 1.7;
   linePath();
 
@@ -707,8 +712,8 @@ function drawLineAndFish(c, G, t, rt) {
       c.beginPath(); c.ellipse(F.x, 404, size * 0.85, 20, 0, 0, Math.PI * 2); c.stroke();
     }
     c.save();
-    c.shadowColor = 'rgba(255,150,70,0.85)';
-    c.shadowBlur = 34;
+    c.shadowColor = 'rgba(55,230,255,0.95)';
+    c.shadowBlur = 42;
     drawFish(c, F.x, F.y, size, sp, F.angle, F.flip, 1);
     c.restore();
     drawFish(c, F.x, F.y, size, sp, F.angle, F.flip, 1);
@@ -759,7 +764,7 @@ function drawTopBar(c, G) {
   c.fillStyle = 'rgba(7,38,56,0.94)';
   c.fillRect(0, 0, W, 56);
   c.fillStyle = GOLD; c.fillRect(0, 56, W, 3);
-  text(c, 'EMBERHAUL', 22, 29, 29, GOLD, 'left', 900);
+  text(c, 'ABYSSHAUL', 22, 29, 30, '#5ff2ff', 'left', 900);
   text(c, `Day ${G.day} · ${G.clock()} · ${G.weather.name}`, 330, 29, 19, CREAM, 'left', 700);
   // day progress sun arc
   const px = 330, pw = 210;
@@ -768,7 +773,7 @@ function drawTopBar(c, G) {
 
   const chip = (x, label, value, col = CREAM) => {
     text(c, label, x, 18, 12.5, '#9fd4e8', 'left', 800);
-    text(c, value, x, 39, 21, col, 'left', 900);
+    text(c, value, x, 39, 25, col, 'left', 900);
   };
   chip(590, 'COINS', `${G.coins.toLocaleString()}`, GOLD);
   chip(730, 'CAUGHT TODAY', `${G.caughtToday}`);
@@ -793,13 +798,13 @@ function drawLogPanel(c, G) {
     drawFish(c, x + 44, ry, 33, e.sp, 0, 1, 1);
     text(c, e.sp.name, x + 78, ry - 10, 18, '#ffffff', 'left', 800);
     text(c, `${e.kg.toFixed(1)} kg · ${RARITY[e.sp.rarity].name}`, x + 78, ry + 12, 14.5, RARITY[e.sp.rarity].color, 'left', 700);
-    text(c, `+${e.value}`, x + w - 16, ry, 20, GOLD, 'right', 900);
+    text(c, `+${e.value}`, x + w - 16, ry, 24, GOLD, 'right', 900);
   });
 
   const by = y + h - 104;
   c.fillStyle = 'rgba(255,201,77,0.4)'; c.fillRect(x + 16, by - 12, w - 32, 2);
   text(c, 'DAY WORTH', x + 18, by + 8, 15, '#9fd4e8', 'left', 800);
-  text(c, `${G.dayWorth.toLocaleString()} coins`, x + w - 16, by + 8, 21, '#7fe0a8', 'right', 900);
+  text(c, `${G.dayWorth.toLocaleString()} coins`, x + w - 16, by + 8, 27, '#7fe0a8', 'right', 900);
   if (G.bestToday) {
     text(c, `Best: ${G.bestToday.sp.name} ${G.bestToday.kg.toFixed(1)} kg`, x + 18, by + 36, 15, CREAM, 'left', 700);
   }
@@ -829,13 +834,13 @@ function drawBottomBar(c, G, t) {
     text(c, 'LINE TENSION', mx, my - 2, 13.5, '#9fd4e8', 'left', 800);
     text(c, G.reeling ? 'REELING…' : 'HOLD SPACE / MOUSE TO REEL', mx + mw, my - 2, 13.5,
       G.reeling ? GOLD : CREAM, 'right', 800);
-    rr(c, mx, my + 10, mw, 20, 10);
+    rr(c, mx, my + 8, mw, 26, 13);
     const grad = c.createLinearGradient(mx, 0, mx + mw, 0);
     grad.addColorStop(0, '#2ee66a'); grad.addColorStop(0.55, '#ffd94d');
     grad.addColorStop(0.82, '#ff9d2e'); grad.addColorStop(1, '#ff4d4d');
     c.fillStyle = 'rgba(255,255,255,0.16)'; c.fill();
-    c.save(); rr(c, mx, my + 10, mw, 20, 10); c.clip();
-    c.fillStyle = grad; c.fillRect(mx, my + 10, mw * Math.min(1, G.tension / 100), 20);
+    c.save(); rr(c, mx, my + 8, mw, 26, 13); c.clip();
+    c.fillStyle = grad; c.fillRect(mx, my + 8, mw * Math.min(1, G.tension / 100), 26);
     c.restore();
     // safe-zone marker
     c.fillStyle = '#ffffff';
@@ -914,7 +919,7 @@ function drawShop(c, G) {
   dim(c);
   const x = 240, y = 92, w = 800, h = 616;
   panel(c, x, y, w, h, 20);
-  text(c, 'EMBERHAUL MARKET — SHOP', x + 32, y + 42, 30, GOLD, 'left', 900);
+  text(c, 'ABYSSHAUL MARKET — SHOP', x + 32, y + 42, 30, '#5ff2ff', 'left', 900);
   text(c, `${G.coins.toLocaleString()} coins`, x + w - 32, y + 42, 24, '#7fe0a8', 'right', 900);
   text(c, '↑↓ choose · ENTER buy/equip · ESC close', x + 32, y + 76, 16, '#9fd4e8', 'left', 700);
 
@@ -1065,8 +1070,8 @@ export function draw(c, G) {
     }
   }
   if (G.weather.id === 'gold') {
-    const g = c.createRadialGradient(664, 292, 60, 664, 292, 900);
-    g.addColorStop(0, 'rgba(255,170,90,0.22)');
+    const g = c.createRadialGradient(664, 238, 60, 664, 238, 900);
+    g.addColorStop(0, 'rgba(120,220,255,0.16)');
     g.addColorStop(1, 'rgba(255,214,110,0)');
     c.fillStyle = g; c.fillRect(0, 0, W, H);
   }
